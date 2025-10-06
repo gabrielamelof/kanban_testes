@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { useForm } from 'react-hook-form';
+import '@testing-library/jest-dom';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState, useEffect } from 'react';
@@ -11,8 +12,8 @@ const ESCOLHA_STATUS = ['a fazer', 'fazendo', 'feito'];
 // Validações e prevenções a erros 
 const schemaCadTarefa = z.object({
   descricao: z.string()
-    .min(10, 'Insira ao menos 10 caracteres')
-    .max(300, 'Insira até 300 caracteres'),
+    .min(10, 'Insira no mínimo 10 caracteres')
+    .max(300, 'Insira no máximo 300 caracteres'),
   nome_setor: z.string()
     .min(10, 'Insira ao menos 10 caracteres')
     .max(300, 'Insira até 300 caracteres')
